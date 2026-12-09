@@ -42,7 +42,8 @@ reg = propertyregistration.PropertyRegistration(
         parameter.FloatParameter('s0',1.0,tip="Yield stress"),
         parameter.FloatParameter('n',1.0,tip="Exponent")],
     propertyType="Elasticity",
-    tip="Nonlinear elasticity of the Ramberg-Osgood type."
+    tip="Nonlinear elasticity of the Ramberg-Osgood type.",
+    no_doc=True
 )
 
 reg.fluxInfo(

@@ -33,7 +33,8 @@ reg = PropertyRegistration(
     params=[parameter.FloatParameter('D',
                                      1.0, tip=parameter.emptyTipString)],
     propertyType="Diffusivity",
-    tip="Isotropic diffusivity."
+    tip="Isotropic diffusivity.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],
@@ -52,7 +53,8 @@ reg = PropertyRegistration(
         symmmatrix.TriclinicRank2Tensor(xx=1.0, yy=1.0, zz=1.0),
         tip=parameter.emptyTipString)],
     propertyType="Diffusivity",
-    tip="Triclinic diffusivity"
+    tip="Triclinic diffusivity",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],
@@ -71,7 +73,8 @@ reg = PropertyRegistration(
         symmmatrix.MonoclinicRank2Tensor(xx=1.0, yy=1.0, zz=1.0),
         tip=parameter.emptyTipString)],
     propertyType="Diffusivity",
-    tip="Monoclinic diffusivity."
+    tip="Monoclinic diffusivity.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],
@@ -90,7 +93,8 @@ reg = PropertyRegistration(
         symmmatrix.OrthorhombicRank2Tensor(xx=1.0, yy=1.0, zz=1.0),
         tip=parameter.emptyTipString)],
     propertyType="Diffusivity",
-    tip="Orthorhombic diffusivity."
+    tip="Orthorhombic diffusivity.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],
@@ -109,7 +113,8 @@ reg = PropertyRegistration(
         symmmatrix.TetragonalRank2Tensor(xx=1.0, zz=0.5),
         tip=parameter.emptyTipString)],
     propertyType="Diffusivity",
-    tip="Tetragonal diffusivity."
+    tip="Tetragonal diffusivity.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],
@@ -128,7 +133,8 @@ reg = PropertyRegistration(
         symmmatrix.TrigonalRank2Tensor(xx=1.0, zz=0.5),
         tip=parameter.emptyTipString)],
     propertyType="Diffusivity",
-    tip="Trigonal diffusivity."
+    tip="Trigonal diffusivity.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],
@@ -147,7 +153,8 @@ reg = PropertyRegistration(
         symmmatrix.HexagonalRank2Tensor(xx=1.0, zz=0.5),
         tip=parameter.emptyTipString)],
     propertyType="Diffusivity",
-    tip="Hexagonal diffusivity."
+    tip="Hexagonal diffusivity.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],
@@ -166,7 +173,8 @@ reg = PropertyRegistration(
             symmmatrix.CubicRank2Tensor(xx=1.0),
             tip=parameter.emptyTipString)],
     propertyType="Diffusivity",
-    tip="Cubic diffusivity."
+    tip="Cubic diffusivity.",
+    no_doc=True
 )
 
 reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],
@@ -180,7 +188,8 @@ reg = PropertyRegistration(
     subclass=Mobility,
     ordering=101,
     propertyType="Mobility",
-    tip="Mobility."
+    tip="Mobility.",
+    no_doc=True
     )
 
 
@@ -202,7 +211,8 @@ if runtimeflags.surface_mode:
         propertyType="_interfaces_flux_surfacetest",
         interfaceCompatibility=interfaceparameters.COMPATIBILITY_INTERFACE_ONLY,
         interfaceDiscontinuousFields=[diff_problem.Concentration],
-        tip="Testing, testing.")
+        tip="Testing, testing.",
+    no_doc=True)
     
   
 #     reg.fluxInfo(fluxes=[diff_problem.Atom_Flux],

@@ -37,7 +37,8 @@ reg = PropertyRegistration(
     params=[parameter.FloatParameter('K',
                                      1.0, tip=parameter.emptyTipString)],
     propertyType="Current",
-    tip="Isotropic charge diffusion."
+    tip="Isotropic charge diffusion.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux],
@@ -56,7 +57,8 @@ reg = PropertyRegistration(
     symmmatrix.TriclinicRank2Tensor(xx=1.0, yy=1.0, zz=1.0),
     tip=parameter.emptyTipString)],
     propertyType="Current",
-    tip="Triclinic charge diffusion"
+    tip="Triclinic charge diffusion",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux],
@@ -75,7 +77,8 @@ reg = PropertyRegistration(
     symmmatrix.MonoclinicRank2Tensor(xx=1.0, yy=1.0, zz=1.0),
     tip=parameter.emptyTipString)],
     propertyType="Current",
-    tip="Monoclinic charge diffusion."
+    tip="Monoclinic charge diffusion.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux],
@@ -94,7 +97,8 @@ reg = PropertyRegistration(
     symmmatrix.OrthorhombicRank2Tensor(xx=1.0, yy=1.0, zz=1.0),
     tip=parameter.emptyTipString)],
     propertyType="Current",
-    tip="Orthorhombic charge diffusion."
+    tip="Orthorhombic charge diffusion.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux],
@@ -113,7 +117,8 @@ reg = PropertyRegistration(
     symmmatrix.TetragonalRank2Tensor(xx=1.0, zz=0.5),
     tip=parameter.emptyTipString)],
     propertyType="Current",
-    tip="Tetragonal charge diffusion."
+    tip="Tetragonal charge diffusion.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux],
@@ -132,7 +137,8 @@ reg = PropertyRegistration(
     symmmatrix.TrigonalRank2Tensor(xx=1.0, zz=0.5),
     tip=parameter.emptyTipString)],
     propertyType="Current",
-    tip="Trigonal charge diffusion."
+    tip="Trigonal charge diffusion.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux],
@@ -151,7 +157,8 @@ reg = PropertyRegistration(
     symmmatrix.HexagonalRank2Tensor(xx=1.0, zz=0.5),
     tip=parameter.emptyTipString)],
     propertyType="Current",
-    tip="Hexagonal charge diffusion."
+    tip="Hexagonal charge diffusion.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux],
@@ -170,7 +177,8 @@ reg = PropertyRegistration(
             symmmatrix.CubicRank2Tensor(xx=1.0),
             tip=parameter.emptyTipString)],
     propertyType="Current",
-    tip="Cubic charge diffusion."
+    tip="Cubic charge diffusion.",
+    no_doc=True
 )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux],

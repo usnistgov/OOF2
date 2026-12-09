@@ -37,7 +37,8 @@ reg = PropertyRegistration(
     params=[parameter.FloatParameter('z',
                                      1.0, tip=parameter.emptyTipString)],
     propertyType="IonDiffusion",
-    tip="Diffusion of charged species."
+    tip="Diffusion of charged species.",
+    no_doc=True
     )
 
 reg.fluxInfo(fluxes=[diff_problem.Charge_Flux, diff_problem.Atom_Flux],
