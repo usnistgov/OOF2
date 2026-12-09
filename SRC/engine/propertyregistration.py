@@ -854,7 +854,7 @@ class NamedPropertyRegistration(PropertyRegistration):
 def _parametrizeDiscussion(menuitem):
     # It's ok if this raises an AttributeError
     reg = menuitem.data
-    if reg:
+    if reg and not reg.no_doc:
         return """<para> 
 
 Set the parameters for the unnamed material &property;,
@@ -1023,7 +1023,8 @@ requires and which &fluxes; and/or &equations; it contributes to.
         print('<para>', ptype, file=phile)
         print('<itemizedlist>', file=phile)
         for reg in ptypedict[ptype]:
-            print('<listitem><simpara><link linkend="Property-%s">%s</link></simpara></listitem>' % (reg.name().replace(':', '-'), reg.name()), file=phile)
+            if not reg.no_doc:
+                print('<listitem><simpara><link linkend="Property-%s">%s</link></simpara></listitem>' % (reg.name().replace(':', '-'), reg.name()), file=phile)
         print('</itemizedlist>', file=phile)
         print('</para>', file=phile)
         print('</listitem>', file=phile)
