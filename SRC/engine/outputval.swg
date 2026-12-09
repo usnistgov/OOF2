@@ -27,10 +27,39 @@ typedef OutputVal NewOutputVal;
 typedef FieldIndex NewFieldIndex;
 %}
 
-// The OutputValueVec typemap converts a std::vector of OutputValues
-// to a list of PythonExportable OutputVal subclasses, and hands
-// ownership of the objects to Python.
+/*
+  TODO: Do the arithmetic ArithmeticOutputValue methods need to be
+  swigged?  The old manual says that OutputValue methods are (mostly)
+  not swigged because OutputValues are converted to OutputVals when
+  exported to Python, and the reference counted wrapping isn't
+  necessary.  But ArithmeticOutputValues are converted to
+  ArithmeticOutputVals only in the ArithmeticOutputValVec typemap, not
+  if they're returned individually.
 
+  Functions that return ArithmeticOutputValue (not
+  ArithmeticOutputValueVec) to Python are:
+
+  integrateFlux (bdyanalysis.swg)
+      Called by MeshBdyAnalyzer.  Result is immediately printed.
+  averageField (bdyanalysis.swg)
+      Called by MeshBdyAnalyzer.  Result is immediately printed.
+
+  Field::newOutputValue  (field.swg)
+      Called by FieldOutput to generate a zero OutputVal.
+  Field::output (field.swg)
+      Called by _fielddiff, used in Mesh.compare.  Maybe elsewhere.
+  Flux::newOutputValue (flux.swg)
+      Called by FluxOutput to generate a zero OutputVal.
+  
+  newSymTensorOutputValue (symmmatrix.swg) Actually an OutputValue??
+      Called by StrainType::newOutputValue in cstrain.spy
+     
+ */
+
+// The ArithmeticOutputValueVec typemap converts a std::vector of
+// OutputValues to a list of PythonExportable OutputVal subclasses,
+// and hands ownership of the objects to Python.  TODO: Are these
+// necessary?  They're not used at the moment.
 
 %typemap(out) ArithmeticOutputValueVec* {
   // typemap(out) ArithmeticOutputValueVec*
@@ -235,12 +264,15 @@ public:
   double __getitem__(const FieldIndex &i) const {
     return (*self)[i];
   }
-  void _add(const ArithmeticOutputValue &other) {
-    (*self) += other;
-  }
-  void _mul(double other) {
-    (*self) *= other;
-  }
+  // void _add(const ArithmeticOutputValue &other) {
+  //   (*self) += other;
+  // }
+  // void _sub(const ArithmeticOutputValue &other) {
+  //   (*self) -= other;
+  // }
+  // void _mul(double factor) {
+  //   (*self) *= factor;
+  // }
 };
 
 %pythoncode "engine/outputval.spy"

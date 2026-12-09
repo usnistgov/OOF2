@@ -67,9 +67,15 @@ const ArithmeticOutputValue &ArithmeticOutputValue::operator-=(
   return *this;
 }
 
-const ArithmeticOutputValue &ArithmeticOutputValue::operator *=(double x) {
+const ArithmeticOutputValue &ArithmeticOutputValue::operator*=(double x) {
   ArithmeticOutputVal *thisval = dynamic_cast<ArithmeticOutputVal*>(val);
   *thisval *= x;
+  return *this;
+}
+
+const ArithmeticOutputValue &ArithmeticOutputValue::operator/=(double x) {
+  ArithmeticOutputVal *thisval = dynamic_cast<ArithmeticOutputVal*>(val);
+  *thisval /= x;
   return *this;
 }
 

@@ -327,7 +327,7 @@ public:
   virtual FieldIndex *getIndex(const std::string&) const;
   virtual std::vector<double> *value_list() const;
   virtual void print(std::ostream&) const;
-  const std::string &label(int i) const { return labels[i]; }
+  //const std::string &label(int i) const { return labels[i]; }
   friend class ListOutputValIndex;
 };
 

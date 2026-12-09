@@ -145,20 +145,34 @@ def _OutputValue___repr__(self):
 
 OutputValue.__repr__ = _OutputValue___repr__
 
+# def _ArithmeticOutputValue__add__(self, other):
+#     res = ArithmeticOutputValue(self)
+#     res._add(other)
+#     return res
 
-def _OutputValue__add__(self):
-    res = OutputValue(self)
-    res._add(other)
-    return res
+# ArithmeticOutputValue.__add__ = _ArithmeticOutputValue__add__
 
-OutputValue.__add__ = _OutputValue__add__
+# def _ArithmeticOutputValue__sub__(self, other):
+#     res = ArithmeticOutputValue(self)
+#     res._sub(other)
+#     return res
 
-def _OutputValue__mul__(self,other):
-    res = OutputValue(self)
-    res._mul(other)
-    return res
+# ArithmeticOutputValue.__sub__ = _ArithmeticOutputValue__sub__
 
-OutputValue.__mul__ = _OutputValue__mul__
+# def _ArithmeticOutputValue__mul__(self,factor):
+#     res = ArithmeticOutputValue(self)
+#     res._mul(factor)
+#     return res
+
+# ArithmeticOutputValue.__mul__ = _ArithmeticOutputValue__mul__
+# ArithmeticOutputValue.__rmul__ = _ArithmeticOutputValue__mul__
+
+# def _ArithmeticOutputValue__truediv__(self, factor):
+#     res = ArithmeticOutputValue(self)
+#     res._mul(1./factor)
+#     return res
+
+# ArithmeticOutputValue.__truediv__ = _ArithmeticOutputValue__truediv__
 
 ##############################
 
