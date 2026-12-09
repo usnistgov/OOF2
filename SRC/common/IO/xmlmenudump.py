@@ -239,9 +239,8 @@ def addSection(callback, ordering):
 
 ## TODO: The "Next" button on the Main OOF Menu page is going to to
 ## the first ActiveArea command, instead of to the ActiveArea menu.
-## Is that because the <refentry>s for the commands are created before
-## the <section>s for the menus?
-
+## Presumably that is because the <refentry>s for the commands are
+## written before the <section>s for the menus.
 
 def dumpMenu(phile, menu, parent, sectiontitle=None):
     # parent is passed in as an argument so that the LoadData menu,
@@ -651,6 +650,8 @@ may be members of more than one
 
     ## Reference pages for each base class and subclass.
 
+    finishedsubclasses = set()
+
     for regclassname in regclassnames:
         regclass = regclassdict[regclassname]
         xmlIndexEntry(regclassname,"RegisteredClass base class",
@@ -725,8 +726,9 @@ may be members of more than one
         # Loop over subclasses of regclass
 
         for reg in regclass.registry:
-            if reg.no_doc:
+            if reg.no_doc or reg in finishedsubclasses:
                 continue
+            finishedsubclasses.add(reg)
             name = reg.subclass.__name__
             xmlIndexEntry(name, "RegisteredClass subclass",
                               regID(reg))
