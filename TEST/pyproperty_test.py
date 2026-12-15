@@ -136,9 +136,17 @@ class OOF_PyProperties(unittest.TestCase):
 
     @memorycheck.check('microstructure')
     def Elasticity(self):
-        OOF.Material.Add_property(
+        # PyIsotropic elasticity has a settable parameter.  Set it to
+        # a non-default value to test that it can be set.
+        cijkl = IsotropicRank4TensorEnu(young=1,poisson=0.1)
+        OOF.Property.Copy(
+            property='Mechanical:Elasticity:PyIsotropic', new_name='instance')
+        OOF.Property.Parametrize.Mechanical.Elasticity.PyIsotropic.instance(
+            cijkl=cijkl)
+        OOF.Material.Add_Property(
             name='material',
-            property='Mechanical:Elasticity:PyIsotropic')
+            property='Mechanical:Elasticity:PyIsotropic:instance')
+        
         OOF.Subproblem.Field.Define(
             subproblem='microstructure:skeleton:mesh:default',
             field=Displacement)
@@ -180,16 +188,25 @@ class OOF_PyProperties(unittest.TestCase):
             field=Displacement,
             initializer=ConstTwoVectorFieldInit(cx=0.0,cy=0.0))
         self.elasticityTest()
-
-        OOF.Property.Parametrize.Mechanical.Elasticity.Isotropic(
-            cijkl=IsotropicRank4TensorCij(c11=1.0,c12=0.5))
-        OOF.Material.Add_property(
-            name='material', 
-            property='Mechanical:Elasticity:Isotropic')
+        # Clean up
         OOF.Material.Remove_property(
             name='material', 
             property='Mechanical:Elasticity:PyIsotropic')
+        OOF.Property.Delete(
+            property='Mechanical:Elasticity:PyIsotropic:instance')
+
+        # Do the same calculation with the equivalent C++ Property.
+        OOF.Property.Copy(
+            property='Mechanical:Elasticity:Isotropic', new_name='instance')
+        OOF.Property.Parametrize.Mechanical.Elasticity.Isotropic.instance(
+            cijkl=cijkl)
+        OOF.Material.Add_Property(
+            name='material',
+            property='Mechanical:Elasticity:Isotropic:instance')
         self.elasticityTest()
+        # Clean up
+        OOF.Property.Delete(
+            property='Mechanical:Elasticity:Isotropic:instance')
 
     def elasticityTest(self):
         OOF.Mesh.Apply_Field_Initializers(

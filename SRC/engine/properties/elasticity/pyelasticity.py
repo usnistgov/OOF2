@@ -54,6 +54,7 @@ from ooflib.SWIG.engine import planarity
 from ooflib.SWIG.engine import pypropertywrapper
 from ooflib.SWIG.engine import symmmatrix
 from ooflib.common import debug
+from ooflib.common.IO import parameter
 from ooflib.engine import problem
 from ooflib.engine import propertyregistration
 from ooflib.engine.IO import isocijkl
@@ -67,8 +68,11 @@ class DummyData:
         return f"DummyData({self.x})"
 
 class PyElasticity(pypropertywrapper.PyFluxProperty):
+    def __init__(self, name, registration, cijkl):
+        self.cijkl = cijkl.tensorForm()
+        super(PyElasticity, self).__init__(name, registration)
     def modulus(self):
-        return isocijkl.IsotropicRank4TensorCij(c11=1.0, c12=0.5).tensorForm()
+        return self.cijkl
 
     def begin_point(self, mesh, element, flux, point, time):
         return DummyData("hello")
@@ -131,6 +135,11 @@ reg = propertyregistration.PropertyRegistration(
     'Mechanical:Elasticity:PyIsotropic',
     PyElasticity,
     ordering=10000,
+    params=[
+        isocijkl.IsotropicCijklParameter(
+            'cijkl',
+            isocijkl.IsotropicRank4TensorCij(c11=1.0, c12=0.5),
+            tip=parameter.emptyTipString)],
     outputs=["Energy"],
     propertyType="Elasticity",
     no_gui=True,
