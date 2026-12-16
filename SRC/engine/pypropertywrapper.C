@@ -773,14 +773,14 @@ void PyEqnProperty::time_deriv_matrices(const FEMesh *mesh,
 
 //=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//
 
-PyAuxProperty::PyAuxProperty(const std::string &name,
+PyAuxiliaryProperty::PyAuxiliaryProperty(const std::string &name,
 			     PyObject *regstn, PyObject *referent)
   : PythonNative<Property>(referent),
     AuxiliaryProperty(name, regstn),
     PyPropertyMethods(referent)
 {}
 
-PyAuxProperty::~PyAuxProperty() {}
+PyAuxiliaryProperty::~PyAuxiliaryProperty() {}
 
 //=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//
 

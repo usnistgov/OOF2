@@ -52,11 +52,11 @@ def _PyEqnProperty___init__(self, *args, **kwargs):
 
 PyEqnProperty.__init__ = _PyEqnProperty___init__
 
-def _PyAuxProperty___init__(self, *args, **kwargs):
+def _PyAuxiliaryProperty___init__(self, *args, **kwargs):
     realargs = list(args)
     realargs.insert(2, self)
-    _pypropertywrapper.PyAuxProperty_swiginit(
-        self, _pypropertywrapper.new_PyAuxProperty(*realargs, **kwargs))
+    _pypropertywrapper.PyAuxiliaryProperty_swiginit(
+        self, _pypropertywrapper.new_PyAuxiliaryProperty(*realargs, **kwargs))
 
-PyAuxProperty.__init__ = _PyAuxProperty___init__
+PyAuxiliaryProperty.__init__ = _PyAuxiliaryProperty___init__
 

@@ -48,10 +48,10 @@ public:
   ~PyEqnProperty();
 };
 
-class PyAuxProperty : public AuxiliaryProperty {
+class PyAuxiliaryProperty : public AuxiliaryProperty {
 public:
-  PyAuxProperty(std::string&, PyObject*, PyObject*);
-  ~PyAuxProperty();
+  PyAuxiliaryProperty(std::string&, PyObject*, PyObject*);
+  ~PyAuxiliaryProperty();
 };
 
 //=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//

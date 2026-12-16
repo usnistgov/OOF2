@@ -208,17 +208,18 @@ public:
 
 //=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//
 
-// PyAuxProperty doesn't have any swigged methods of its own. An
+// PyAuxiliaryProperty doesn't have any swigged methods of its own. An
 // AuxiliaryProperty used in Python will have Python methods in its
 // derived class, but none of them will be accessible from C++.
 
-class PyAuxProperty : public AuxiliaryProperty,
-		      public PyPropertyMethods,
-		      public PythonNative<Property>
+class PyAuxiliaryProperty : public AuxiliaryProperty,
+			    public PyPropertyMethods,
+			    public PythonNative<Property>
 {
 public:
-  PyAuxProperty(const std::string &name, PyObject *regstn, PyObject *referent);
-  virtual ~PyAuxProperty();
+  PyAuxiliaryProperty(const std::string &name, PyObject *regstn,
+		      PyObject *referent);
+  virtual ~PyAuxiliaryProperty();
 };
 
 //=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//=\\=//
