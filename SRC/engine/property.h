@@ -231,6 +231,8 @@ public:
   AuxiliaryProperty(const std::string &nm, PyObject *registration)
     : Property(nm, registration)
   {}
+  // TODO: begin_point and end_point should be available in
+  // AuxiliaryProperty too.
 };
 
 class PhysicalProperty: public Property {
