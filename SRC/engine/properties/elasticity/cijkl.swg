@@ -16,15 +16,20 @@
 
 %include "common/typemaps.swg"
 %import "engine/symmmatrix.swg"
+%import "engine/corientation.swg"
 
 %{
 #include "engine/properties/elasticity/cijkl.h"
+#include "engine/corientation.h"
 %}
+
+%feature("valuewrapper") Cijkl;
 
 class Cijkl {
 public:
   Cijkl();
   void clear();
+  Cijkl transform(COrientation*);
 };
 
 %extend Cijkl {

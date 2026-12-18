@@ -24,6 +24,11 @@
 #include "engine/outputval.h"
 #include <iostream>
 
+Cijkl& Cijkl::operator=(const Cijkl& other) {
+  c = other.c;
+  return *this;
+}
+
 // ----------------------------------------------------------- //
 
 // TODO: Should the arguments for all of these be unsigned int?

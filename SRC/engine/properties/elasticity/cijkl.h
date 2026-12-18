@@ -29,7 +29,9 @@ private:
 public:
   Cijkl() : c(6) {}
   Cijkl(const Cijkl &that) : c(that.c) {}
-	
+  Cijkl(const Cijkl &&other) : c(std::move(other.c)) {}
+  Cijkl& operator=(const Cijkl& other);
+  
   void clear() { c.clear(); }
 
   // provide all the possible ways of indexing the modulus tensor:
